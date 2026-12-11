@@ -7,15 +7,13 @@
 // #include <cstddef>
 #include <optional>
 
-class StorageEngine
-{
+class StorageEngine {
 public:
   using Clock = std::chrono::steady_clock;
   using TimePoint = Clock::time_point;
 
   // For a single record
-  struct Entry
-  {
+  struct Entry {
     std::string value;
     TimePoint expiresAt;
   };
@@ -52,11 +50,9 @@ public:
   // Returns total number of purged keys since engine startup
   std::size_t purgedCount() const noexcept;
 
-  // Exposes a read-only reference to the internal map for SnapshotManager binary serialization
-  const std::unordered_map<std::string, Entry> &rawData() const noexcept;
-
-  // Inserts a pre-built Entry directly into RAM during SnapshotManager binary recovery
-  void loadRawEntry(const std::string &key, Entry entry);
+  // Exposes a read-only reference to the internal map for SnapshotManager
+  // binary serialization
+  const std::unordered_map<std::string, Entry> rawData() const noexcept;
 
   // Deletes a key from RAM
   bool del(const std::string &key);
