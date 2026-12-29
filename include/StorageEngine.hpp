@@ -52,7 +52,7 @@ public:
 
   // Exposes a read-only reference to the internal map for SnapshotManager
   // binary serialization
-  const std::unordered_map<std::string, Entry> rawData() const noexcept;
+  const std::unordered_map<std::string, Entry> &rawData() const noexcept;
 
   // Deletes a key from RAM
   bool del(const std::string &key);

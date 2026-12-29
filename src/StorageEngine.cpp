@@ -89,7 +89,7 @@ std::size_t StorageEngine::purgedCount() const noexcept {
   return StorageEngine::expiredPurgedCount;
 }
 
-const std::unordered_map<std::string, StorageEngine::Entry>
+const std::unordered_map<std::string, StorageEngine::Entry> &
 StorageEngine::rawData() const noexcept {
   return store;
 }
